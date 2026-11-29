@@ -24,7 +24,15 @@
             "",
             "(print (fact 10))"
         ],
+        "tilt": "right",
         "language": "C"
+    },
+    {
+        "name": "LoveBytes",
+        "des": "Visual Novel",
+        "long": "Date your favorite programming language",
+        "tilt": "right",
+        "link": null
     },
     
     {
@@ -65,13 +73,7 @@
         ],
         "language": "Kotlin"
     },
-    {
-        "name": "LoveBytes",
-        "des": "Visual Novel",
-        "long": "Date your favorite programming language",
-        "tilt": "right",
-        "link": null
-    },
+    
     {
         "name": "ScratchPaper",
         "link": "https://github.com/jacoobes/ScratchPaper",
