@@ -12,8 +12,8 @@ bodyClass: wrapper
         <span class="info-label">(links)</span>
         <div class="links">
         {% for link in links %}
-            <a class="link-style" href="{{ link.url }}">
-                <span>{{ link.label }} ↗</span>
+            <a class="link-style forward" href="{{ link.url }}">
+                <span>{{ link.label }}</span>
             </a>
         {% endfor %}
         </div>
@@ -31,9 +31,13 @@ bodyClass: wrapper
       {% for project in projects %}
       <div class="project-row">
         <span class="project-item-idx">{{ loop.index0 | padzero }}</span>
-        <span class="project-item-name"><strong> {{ project.name }} </strong></span>
-
-        <a href="/projects/{{ project.name | slugify }}" class="project-item-des-{{ project.tilt }}">{{ project.des }} </a>
+        <span class="project-item-name">
+            <strong> 
+                <a class="forward" href="/projects/{{ project.name | slugify }}">
+                    {{ project.name }} 
+                </a>
+            </strong>
+        </span>
       </div>
       {% endfor %}
 </div>

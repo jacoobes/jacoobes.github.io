@@ -2,7 +2,7 @@
     <nav class="project-nav">
         {% if pagination.href.previous %}<a href="{{ pagination.href.previous }}">← prev</a>{% endif %}
         <a class="link-style back" href="/">home</a>
-        {% if pagination.href.next %}<a href="{{ pagination.href.next }}">next →</a>{% endif %}
+        {% if pagination.href.next %}<a href="{{ pagination.href.next }}">next</a>{% endif %}
     </nav>
 
     <div class = "project-meta">
@@ -14,7 +14,7 @@
             <a class="project-link meta-value"
                href="{{ project.link }}"
                target="_blank"
-               rel="noopener">View source ↗</a>
+               rel="noopener">source</a>
         {% else %}
             <span class="project-link meta-value"></span>
         {% endif %}

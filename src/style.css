@@ -15,6 +15,11 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
+a.forward::after {
+
+  content: "→";
+}
+
 
 :root {
     --background-color: white;
@@ -467,6 +472,7 @@ html {
 .lovebytes .project-meta {
     grid-column: 2 / 7;
     grid-row: 2;
+    align-self: start; /* don't stretch to the taller slideshow */
     display: grid;
     grid-template-columns: 1fr 2fr;
     column-gap: var(--space-3);
@@ -497,9 +503,10 @@ html {
     grid-row: 4;
     align-self: end;
     margin: 0;
-    font-size: min(19vw, 40dvh);
+    font-size: min(17vw, 26dvh); /* 17vw: fits page width; 26dvh: fits short screens */
     font-weight: bold;
-    line-height: 0.8;
+    white-space: nowrap;
+    line-height: 1; /* room for the "y" descender; 0.8 let it hang past the page */
     letter-spacing: -0.04em;
 }
 
@@ -516,7 +523,6 @@ html {
 /* 50/50 split: text block cols 1–6, slideshow cols 7–12 */
 .lovebytes-2 .lb-text {
     grid-column: 1 / 7;
-    grid-row: 4;
 }
 
 
@@ -525,22 +531,24 @@ html {
     font-size: var(--text-2);
 }
 
-.lovebytes-2 .lb-slideshow {
+/* beside the meta + long text, above the title */
+.lovebytes .lb-slideshow {
     grid-column: 7 / -1;
-    grid-row: 4;
+    grid-row: 2 / 4;
+    align-self: start;
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
 }
 
-.lovebytes-2 .lb-slides {
+.lovebytes .lb-slides {
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 9;
     overflow: hidden;
 }
 
-.lovebytes-2 .lb-slide {
+.lovebytes .lb-slide {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -550,11 +558,11 @@ html {
     transition: opacity 0.35s ease;
 }
 
-.lovebytes-2 .lb-slide.is-active {
+.lovebytes .lb-slide.is-active {
     opacity: 1;
 }
 
-.lovebytes-2 .lb-controls {
+.lovebytes .lb-controls {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -563,18 +571,18 @@ html {
     font-size: var(--text-1);
 }
 
-.lovebytes-2 .lb-controls button {
+.lovebytes .lb-controls button {
     all: unset;
     cursor: pointer;
     color: var(--link-color);
 }
 
-.lovebytes-2 .lb-controls button:focus-visible {
+.lovebytes .lb-controls button:focus-visible {
     outline: 2px solid var(--link-color);
     outline-offset: 2px;
 }
 
-.lovebytes-2 .lb-counter {
+.lovebytes .lb-counter {
     font-variant-numeric: tabular-nums;
 }
 
