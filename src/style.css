@@ -509,28 +509,6 @@ html {
     line-height: 1; /* room for the "y" descender; 0.8 let it hang past the page */
     letter-spacing: -0.04em;
 }
-
-
-.lovebytes-2 { 
-    min-height: calc(95dvh - var(--space-1));
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    column-gap: var(--space-3);
-    row-gap: var(--space-2);
-    align-items: start;
-}
-
-/* 50/50 split: text block cols 1–6, slideshow cols 7–12 */
-.lovebytes-2 .lb-text {
-    grid-column: 1 / 7;
-}
-
-
-.lovebytes-2 .lb-desc {
-    margin: var(--space-4) 0 0;
-    font-size: var(--text-2);
-}
-
 /* beside the meta + long text, above the title */
 .lovebytes .lb-slideshow {
     grid-column: 7 / -1;
