@@ -16,24 +16,9 @@
 
         {% if project.link %}
             <p class="meta-label">(link)</p>
-            <a class="project-link meta-value" href="{{ project.link }}" target="_blank" rel="noopener">View source ↗</a>
+            <a class="project-link meta-value" href="{{ project.link }}" target="_blank" rel="noopener">source</a>
         {% endif %}
     </div>
-
-    {% if project.long %}
-        <p class="project-long">{{ project.long }}</p>
-    {% endif %}
-
-    <h1 class="project-title">{{ project.name }}</h1>
-</div>
-
-<div class="{{ slug }}-2">
-    <div class="lb-text">
-        <p class="lb-desc">Coding is easy for this college student, but falling in love is hard! <br>
-
-        Date four programming languages. In this romance visual novel, explore each language's life.</p>
-    </div>
-
     <div class="lb-slideshow" data-slideshow>
         <div class="lb-slides">
             <img sizes="50vw" class="lb-slide" src="/img/draft.jpg" alt="Draft — LoveBytes">
@@ -48,5 +33,9 @@
             <button class="lb-next" type="button" aria-label="Next image">next →</button>
         </div>
     </div>
-</div>
+    {% if project.long %}
+        <p class="project-long">{{ project.long }}</p>
+    {% endif %}
 
+    <h1 class="project-title">{{ project.name }}</h1>
+</div>
