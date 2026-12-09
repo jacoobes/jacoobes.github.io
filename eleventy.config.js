@@ -38,6 +38,8 @@ export default function(eleventyConfig) {
   });
   eleventyConfig.setInputDirectory('src');
   eleventyConfig.setOutputDirectory("dist");
+  // appended to asset URLs so each deploy busts the Cloudflare/browser cache
+  eleventyConfig.addNunjucksGlobal("build", Date.now());
   eleventyConfig.addNunjucksGlobal("quote", "Simplicity is the ultimate sophistication");
   eleventyConfig.addPassthroughCopy("src/index.js");
   eleventyConfig.addPassthroughCopy("src/style.css");
