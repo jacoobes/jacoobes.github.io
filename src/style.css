@@ -16,7 +16,6 @@ a:focus-visible {
 }
 
 a.forward::after {
-
   content: "→";
 }
 
