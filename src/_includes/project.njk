@@ -4,11 +4,11 @@
     {% endif %}
 
     <dl class="detail-meta">
-        <dt>(name)</dt><dd>{{ project.name }}</dd>
+        <dt class="detail-meta-name">(name)</dt><dd>{{ project.name }}</dd>
         <dt>(about)</dt><dd>{{ project.des }}</dd>
         {% if project.link %}
         <dt>(link)</dt>
-        <dd><a href="{{ project.link }}" target="_blank" rel="noopener">{{ project.link | replace("https://", "") }} ↗</a></dd>
+        <dd><a href="{{ project.link }}" target="_blank" rel="noopener">{{ project.link | replace("https://", "") }}</a></dd>
         {% endif %}
         {% for label, value in project.meta %}
         <dt>({{ label }})</dt><dd>{{ value }}</dd>

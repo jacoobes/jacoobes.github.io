@@ -14,7 +14,7 @@
         "des": "lisp bytecode interpreter & assembler",
         "long": "A Lisp with a custom assembler, bytecode, and a VM.",
         "link": "https://github.com/jacoobes/euclase",
-        "meta": { "language": "C" },
+        "meta": { },
         "code": [
             "(define (fact n)",
             "      (if (< n 2)",
