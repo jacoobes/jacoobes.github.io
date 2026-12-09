@@ -33,11 +33,17 @@ bodyClass: wrapper
         <span class="project-item-idx">{{ loop.index0 | padzero }}</span>
         <span class="project-item-name">
             <strong> 
-                <a class="forward" href="/projects/{{ project.name | slugify }}">
+                <a class="forward" href="#{{ project.name | slugify }}">
                     {{ project.name }} 
                 </a>
             </strong>
         </span>
       </div>
       {% endfor %}
+</div>
+
+<div class="details">
+    {% for project in projects %}
+        {% include "project.njk" %}
+    {% endfor %}
 </div>

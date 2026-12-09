@@ -1,0 +1,40 @@
+<article class="detail" id="{{ project.name | slugify }}">
+    {% if project.long %}
+    <p class="detail-long">{{ project.long }}</p>
+    {% endif %}
+
+    <dl class="detail-meta">
+        <dt>(name)</dt><dd>{{ project.name }}</dd>
+        <dt>(about)</dt><dd>{{ project.des }}</dd>
+        {% if project.link %}
+        <dt>(link)</dt>
+        <dd><a href="{{ project.link }}" target="_blank" rel="noopener">{{ project.link | replace("https://", "") }} ↗</a></dd>
+        {% endif %}
+        {% for label, value in project.meta %}
+        <dt>({{ label }})</dt><dd>{{ value }}</dd>
+        {% endfor %}
+    </dl>
+
+    {% if project.quote %}
+    <blockquote class="detail-quote">“{{ project.quote }}”</blockquote>
+    {% endif %}
+
+    {% if project.images %}
+    <div class="slideshow" data-slideshow>
+        <div class="slides">
+            {% for img in project.images %}
+            <img class="slide" sizes="(max-width: 600px) 100vw, 66vw" src="{{ img.src }}" alt="{{ img.alt }}">
+            {% endfor %}
+        </div>
+        <div class="slide-controls">
+            <button class="slide-prev" type="button" aria-label="Previous image">← prev</button>
+            <span class="slide-counter"></span>
+            <button class="slide-next" type="button" aria-label="Next image">next →</button>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if project.code %}
+    <pre class="detail-code"><code>{{ project.code | join("\n") }}</code></pre>
+    {% endif %}
+</article>

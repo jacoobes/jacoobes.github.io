@@ -46,15 +46,15 @@ if (togglebtn) {
 //});
 //
 
-// LoveBytes slideshow — manual prev/next controls
+// Project slideshow — manual prev/next controls
 if (typeof document !== 'undefined') {
   document.querySelectorAll('[data-slideshow]').forEach((root) => {
-    const slides = Array.from(root.querySelectorAll('.lb-slide'));
+    const slides = Array.from(root.querySelectorAll('.slide'));
     if (!slides.length) return;
 
-    const counter = root.querySelector('.lb-counter');
-    const prev = root.querySelector('.lb-prev');
-    const next = root.querySelector('.lb-next');
+    const counter = root.querySelector('.slide-counter');
+    const prev = root.querySelector('.slide-prev');
+    const next = root.querySelector('.slide-next');
 
     const pad = (n) => String(n + 1).padStart(2, '0');
     const total = String(slides.length).padStart(2, '0');
@@ -72,3 +72,17 @@ if (typeof document !== 'undefined') {
     show(0);
   });
 }
+
+
+// Mark the project row whose panel is showing: the #hash if it names a panel, else the first (matches the CSS).
+const rowLinks = document.querySelectorAll('.project-row a');
+const markCurrent = () => {
+  const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  const shown = target?.classList.contains('detail') ? location.hash : rowLinks[0]?.hash;
+  rowLinks.forEach((a) => {
+    if (a.hash === shown) a.setAttribute('aria-current', 'true');
+    else a.removeAttribute('aria-current');
+  });
+};
+window.addEventListener('hashchange', markCurrent);
+markCurrent();

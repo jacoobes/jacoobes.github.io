@@ -1,21 +1,20 @@
 [
-    
     {
         "name": "MikeGPT",
         "des": "AI Chatbot for Louisiana State University",
-        "long": "LSU's custom agent creator and chatbot consuming 40,000 public documents",
+        "long": "Custom agent creator and chatbot for university",
         "link": "https://mikegpt.lsu.edu",
-        "tilt": "right",
-        "role": "AI & Software Development intern",
-        "launched": "December 2024",
-        "access": "LSU faculty & staff, via SSO"
+        "meta": {
+            "role": "AI & Software Development intern",
+            "launched": "December 2024"
+        }
     },
     {
         "name": "Euclase",
         "des": "lisp bytecode interpreter & assembler",
         "long": "A Lisp with a custom assembler, bytecode, and a VM.",
         "link": "https://github.com/jacoobes/euclase",
-        "tilt": "center",
+        "meta": { "language": "C" },
         "code": [
             "(define (fact n)",
             "      (if (< n 2)",
@@ -23,46 +22,47 @@
             "          (* n (fact (- n 1)))))",
             "",
             "(print (fact 10))"
-        ],
-        "tilt": "right",
-        "language": "C"
+        ]
     },
     {
         "name": "LoveBytes",
         "des": "Visual Novel",
-        "long": "Coding is easy for this college student, but falling in love is hard! Date four programming languages.",
-        "tilt": "right",
-        "link": null
+        "long": "video game for choosing between four programming languages",
+        "link": null,
+        "images": [
+            { "src": "/img/draft.jpg", "alt": "Draft — LoveBytes" },
+            { "src": "/img/cpp.png", "alt": "C++ — LoveBytes" },
+            { "src": "/img/java.png", "alt": "Java — LoveBytes" },
+            { "src": "/img/lisp.png", "alt": "Lisp — LoveBytes" },
+            { "src": "/img/py.png", "alt": "Python — LoveBytes" }
+        ]
     },
-    
     {
         "name": "sern",
         "des": "Create a discord bot now",
-        "long": null,
-        "link": "https://github.com/sern-handler",
-        "tilt": "right"
+        "long": "Discord bot framework serving thousands of users",
+        "link": "https://github.com/sern-handler"
     },
     {
         "name": "GPT4ALL bindings",
-        "des": "Node.js bindings for llama.cpp",
+        "des": "node.js bindings for llama.cpp",
         "long": "Node.js bindings for llama.cpp, running LLMs locally.",
         "link": "https://github.com/nomic-ai/gpt4all",
-        "tilt": "center",
+        "meta": { },
         "code": [
             "import * as g from 'gpt4all';",
             "",
             "const m = await g.loadModel('orca-mini-3b-q4_0.gguf')",
             "const r = await g.createCompletion(m, 'What is 1 + 1?');",
             "console.log(r.choices[0].message);"
-        ],
-        "language": "C++"
+        ]
     },
     {
         "name": "slowscript",
-        "link": "https://github.com/jacoobes/slowscript",
-        "long": "A tree-walk interpreter in Kotlin. Yes, it's slow.",
         "des": "Programming Language",
-        "tilt": "center",
+        "long": "A very slow programming language",
+        "link": "https://github.com/jacoobes/slowscript",
+        "meta": { "language": "Kotlin" },
         "code": [
             "task fib(n) {",
             "    if (n <= 1) return 1;",
@@ -70,37 +70,30 @@
             "}",
             "",
             "log(fib(10))"
-        ],
-        "language": "Kotlin"
+        ]
     },
-    
     {
         "name": "ScratchPaper",
-        "link": "https://github.com/jacoobes/ScratchPaper",
-        "long": "A math DSL for redstone, typed straight into the Minecraft command line.",
         "des": "Minecraft Calculator Plugin",
-        "tilt": "center",
+        "long": "A math calculator for redstone",
+        "link": "https://github.com/jacoobes/ScratchPaper",
+        "meta": { "language": "Java" },
         "quote": "I hate pulling out my calculator to do math for my redstone projects",
         "code": [
             "/eval cmp(1, 5, 2)",
             "/eval fn stacks(n) = n / 64; stacks(CHUNK * CHUNK)"
-        ],
-        "language": "Java"
+        ]
     },
     {
         "name": "ShaMo",
-        "link": "https://github.com/mtpham017/hackathon2023sase",
-        "long": null,
         "des": "Virtual Pantry and Recipe Generator",
-        "tilt": "center"
+        "long": null,
+        "link": "https://github.com/mtpham017/hackathon2023sase"
     },
-    
     {
         "name": "helium",
-        "link": "https://github.com/jacoobes/helium",
-        "long": null,
         "des": "Code Editor",
-        "tilt": "center"
-
+        "long": null,
+        "link": "https://github.com/jacoobes/helium"
     }
 ]
