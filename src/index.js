@@ -72,8 +72,39 @@ if (typeof document !== 'undefined') {
     show(0);
   });
 
+    const myname =  document.querySelector('.myname')
+    const arrowSvg = myname.querySelector('svg')
 
 
+    let interval;
+    const bio = document.querySelector('.bio')
+    // children run their own animations; only the box's roll-up should hide it
+    bio.addEventListener('animationend', (e) => {
+        if (e.target !== bio || !bio.classList.contains('closing')) return
+        bio.hidden = true
+        bio.classList.remove('closing')
+    })
+    myname.addEventListener('click', () => {
+        if (bio.hidden) bio.hidden = false
+        else bio.classList.add('closing')
+
+        arrowSvg.style.visibility='visible'
+        arrowSvg.style.transform = !arrowSvg.style.transform  ? 'rotate(180deg)' : null
+        clearInterval(interval)
+    })
+
+    myname.addEventListener('mouseenter', () => {
+        interval = setInterval(() => {
+            const visibility = arrowSvg.style.visibility
+            arrowSvg.style.visibility= visibility == 'visible'? 'hidden': 'visible'
+        }, 350)
+    })
+
+    myname.addEventListener('mouseleave', () => {
+        arrowSvg.style.visibility='visible'
+        clearInterval(interval)
+
+    })
 }
 
 

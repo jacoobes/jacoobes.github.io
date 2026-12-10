@@ -94,6 +94,32 @@ html {
     border-bottom: 1px solid var(--text-color);
 }
 
+.info > .info-name {
+    border-bottom: 2px solid var(--text-color);
+}
+
+.myname {
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+/* bio drops over the projects list, anchored to the name column */
+.info-name { position: relative; }
+.bio {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    padding: var(--space-3) 0;
+    background: var(--background-color);
+    border-bottom: 2px solid var(--text-color);
+    height: 600%;
+}
+
+
+
 .info-name { grid-column: 1 / 4; }
 .info-links { grid-column: 4 / 7; }
 .info-settings { grid-column: 10 / 13; }
@@ -175,8 +201,34 @@ html {
 
 /* entering panel: blocks rise out of a mask in reading order.
    Hidden panels are display:none, so the animation replays every time one is shown. */
-.detail > * {
+.detail > *,
+.bio > * {
     animation: detail-rise 0.7s cubic-bezier(0.2, 0.8, 0, 1) backwards;
+}
+
+/* bio box unrolls downward; [hidden] is display:none, so it replays on every open */
+.bio {
+    animation: bio-unroll 0.5s cubic-bezier(0.2, 0.8, 0, 1);
+}
+.bio > p {
+
+    text-indent: var(--space-4);
+    text-wrap: pretty;
+}
+
+@keyframes bio-unroll {
+    from { clip-path: inset(0 0 100% 0); }
+    to { clip-path: inset(0); }
+}
+
+/* closing: roll back up; JS sets [hidden] on animationend */
+.bio.closing {
+    animation: bio-rollup 0.35s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@keyframes bio-rollup {
+    from { clip-path: inset(0); }
+    to { clip-path: inset(0 0 100% 0); }
 }
 .detail > :nth-child(2) { animation-delay: 70ms; }
 .detail > :nth-child(3) { animation-delay: 140ms; }
@@ -197,7 +249,9 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .detail > * { animation: none; }
+    .detail > *, .bio, .bio > * { animation: none; }
+    /* still needs to run so animationend fires and JS hides it */
+    .bio.closing { animation-duration: 1ms; }
 }
 
 .detail-meta {

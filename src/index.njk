@@ -6,7 +6,19 @@ bodyClass: wrapper
 <header class="info">
     <div class="info-name">
         <span class="info-label">(name)</span>
-        <span class="myname">jacoobes</span>
+        <div class="myname">
+            <span> jacoobes</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://w3.org">
+                  <path d="M12 3V20M12 20L5 13M12 20L19 13"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="square"
+                        stroke-linejoin="miter"/>
+            </svg>
+        </div>
+        <div class="bio" hidden>
+            <p>{{ bio.text }}</p>
+        </div>
     </div>
     <div class="info-links">
         <span class="info-label">(links)</span>
